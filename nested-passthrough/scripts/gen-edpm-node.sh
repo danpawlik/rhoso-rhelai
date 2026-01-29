@@ -46,7 +46,7 @@ DISK_FILEPATH=${DISK_FILEPATH:-"${CRC_POOL}/${DISK_FILENAME}"}
 
 SSH_PUBLIC_KEY=${SSH_PUBLIC_KEY:-"${OUTPUT_DIR}/ansibleee-ssh-key-id_rsa.pub"}
 MAC_ADDRESS=${MAC_ADDRESS:-"$(echo -n 52:54:00; dd bs=1 count=3 if=/dev/random 2>/dev/null | hexdump -v -e '/1 "-%02X"' | tr '-' ':')"}
-IP_ADRESS_SUFFIX=$((100+${EDPM_COMPUTE_SUFFIX}))
+IP_ADDRESS_SUFFIX=$((100+${EDPM_COMPUTE_SUFFIX}))
 
 if [ ! -f ${SSH_PUBLIC_KEY} ]; then
     echo "${SSH_PUBLIC_KEY} is missing. Run gen-ansibleee-ssh-key.sh"
@@ -247,7 +247,7 @@ if [ ! -z "${ADD_INTERFACES}" ]; then
 fi
 
 # Set network variables for firstboot script
-IP=${IP:-"${EDPM_COMPUTE_NETWORK_IP%.*}.${IP_ADRESS_SUFFIX}"}
+IP=${IP:-"${EDPM_COMPUTE_NETWORK_IP%.*}.${IP_ADDRESS_SUFFIX}"}
 NETDEV=eth0
 NETSCRIPT="/etc/sysconfig/network-scripts/ifcfg-${NETDEV}"
 GATEWAY=${GATEWAY:-"${EDPM_COMPUTE_NETWORK_IP}"}
